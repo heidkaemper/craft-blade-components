@@ -238,7 +238,12 @@ class ComponentTagPrecompiler
                 throw $this->error(sprintf('The attribute "%s" needs a value.', $name), $start);
             }
 
-            return [$key, 'expression', $value ?? $key];
+            $expression = $value ?? $key;
+
+            // `|raw` only takes effect on output, so the value is captured like attr="{{ … }}".
+            return preg_match('/\|\s*raw\s*$/', $expression)
+                ? [$key, 'text', "{{ {$expression} }}"]
+                : [$key, 'expression', $expression];
         }
 
         $key = str_starts_with($name, '::') ? substr($name, 1) : $name;

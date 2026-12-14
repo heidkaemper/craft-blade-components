@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Heidkaemper\BladeComponents;
 
+use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Illuminate\View\AnonymousComponent;
@@ -62,20 +63,13 @@ class BladeHost
             return false;
         }
 
+        $this->applyAttributes($component, $attributes, $literalKeys);
+
         $this->outputBufferLevels[] = ob_get_level();
 
         // Keeps Laravel from flushing the component stack while nested views render.
         $this->factory->incrementRender();
         $this->factory->startComponent($component->resolveView(), $component->data());
-
-        if ($component instanceof DynamicComponent) {
-            $component->withBoundAttributes($attributes->keys()->diff($literalKeys)->values()->all());
-            $component->withAttributes($attributes->all());
-
-            return true;
-        }
-
-        $component->withAttributes($this->escapeBoundValues($attributes->all(), $literalKeys));
 
         return true;
     }
@@ -121,6 +115,22 @@ class BladeHost
         if ($level !== null) {
             $this->resetAfterError($level);
         }
+    }
+
+    /**
+     * @param  Collection<string, mixed>  $attributes
+     * @param  list<string>  $literalKeys
+     */
+    protected function applyAttributes(Component $component, Collection $attributes, array $literalKeys): void
+    {
+        if ($component instanceof DynamicComponent) {
+            $component->withBoundAttributes($attributes->keys()->diff($literalKeys)->values()->all());
+            $component->withAttributes($attributes->all());
+
+            return;
+        }
+
+        $component->withAttributes($this->escapeBoundValues($attributes->all(), $literalKeys));
     }
 
     protected function resetAfterError(int $outputBufferLevel): void

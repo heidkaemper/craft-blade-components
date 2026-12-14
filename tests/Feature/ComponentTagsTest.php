@@ -75,6 +75,11 @@ it('escapes attribute values like Blade', function (string $twig, string $blade,
         '<x-badge :label="$name" />',
         '<span class="badge">&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;</span>',
     ],
+    'raw' => [
+        '<x-badge label="x" :title="name|raw" />',
+        '<x-badge label="x" :title="new Illuminate\\Support\\HtmlString($name)" />',
+        '<span class="badge" title="<b>Tom & Jerry</b>">x</span>',
+    ],
     'twig markup' => [
         '{% set html %}<b>{{ name|striptags }}</b>{% endset %}<x-badge label="x" :title="html" />',
         '<x-badge label="x" :title="$html" />',
@@ -122,6 +127,7 @@ it('leaves Laravel in a clean state when a component fails', function (string $t
         ->and(renderTwig('<x-alert><x-badge label="Next" /></x-alert>'))
         ->toBe('<div class="alert alert-info"><span class="badge">Next</span><i class="icon-info"></i></div>');
 })->with([
-    'in its contents' => '<x-alert><x-badge :label="failing.call" /></x-alert>',
-    'in its view'     => '<x-alert><x-broken /></x-alert>',
+    'in its attributes' => '<x-badge label="x" :title="failing" />',
+    'in its contents'   => '<x-alert><x-badge :label="failing.call" /></x-alert>',
+    'in its view'       => '<x-alert><x-broken /></x-alert>',
 ]);

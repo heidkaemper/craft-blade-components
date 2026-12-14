@@ -12,4 +12,9 @@ class Failing
     {
         throw new RuntimeException('Failed.');
     }
+
+    public function __toString(): string
+    {
+        throw new RuntimeException('Failed.');
+    }
 }
