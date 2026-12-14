@@ -7,16 +7,24 @@
         "craftcms/cms": "^6.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.27"
+        "laravel/pint": "^1.27",
+        "orchestra/testbench": "^11.0",
+        "pestphp/pest": "^5.0"
     },
     "autoload": {
         "psr-4": {
             "Heidkaemper\\BladeComponents\\": "src"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Heidkaemper\\BladeComponents\\Tests\\": "tests"
+        }
+    },
     "scripts": {
         "phpcs": "vendor/bin/pint -v --test",
-        "phpcs:fix": "vendor/bin/pint"
+        "phpcs:fix": "vendor/bin/pint",
+        "test": "vendor/bin/pest"
     },
     "extra": {
         "handle": "blade-components",
@@ -26,7 +34,8 @@
     "config": {
         "allow-plugins": {
             "craftcms/plugin-installer": true,
-            "php-http/discovery": false
+            "php-http/discovery": false,
+            "pestphp/pest-plugin": true
         }
     },
     "minimum-stability": "dev",
