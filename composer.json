@@ -4,18 +4,30 @@
     "type": "craft-plugin",
     "description": "Use Blade components in Twig templates",
     "require": {
-        "php": "^8.5",
         "craftcms/cms": "^6.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27"
     },
     "autoload": {
         "psr-4": {
             "Heidkaemper\\BladeComponents\\": "src"
         }
     },
+    "scripts": {
+        "phpcs": "vendor/bin/pint -v --test",
+        "phpcs:fix": "vendor/bin/pint"
+    },
     "extra": {
         "handle": "blade-components",
         "name": "Blade Components",
-        "class": "Heidkaemper\\BladeComponents\\ServiceProvider"
+        "class": "Heidkaemper\\BladeComponents\\Plugin"
+    },
+    "config": {
+        "allow-plugins": {
+            "craftcms/plugin-installer": true,
+            "php-http/discovery": false
+        }
     },
     "minimum-stability": "dev",
     "prefer-stable": true
