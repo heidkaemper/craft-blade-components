@@ -231,19 +231,27 @@ class ComponentTagPrecompiler
             throw $this->error('Twig code between attributes is not supported. Use :attr="…" or attr="{{ … }}".', $start);
         }
 
+        if (str_starts_with($name, ':$')) {
+            $variable = substr($name, 2);
+
+            if ($value !== null || ! preg_match('/^[a-zA-Z_]\w*$/', $variable)) {
+                throw $this->error(sprintf('The shorthand "%s" takes a variable name and no value.', $name), $start);
+            }
+
+            return [$variable, 'expression', $variable];
+        }
+
         if (str_starts_with($name, ':') && ! str_starts_with($name, '::')) {
             $key = substr($name, 1);
 
-            if ($value === null && ! preg_match('/^[a-zA-Z_]\w*$/', $key)) {
-                throw $this->error(sprintf('The attribute "%s" needs a value.', $name), $start);
+            if ($value === null) {
+                throw $this->error(sprintf('The attribute "%s" needs a value, as in %s="…" or :$%s.', $name, $name, $key), $start);
             }
 
-            $expression = $value ?? $key;
-
             // `|raw` only takes effect on output, so the value is captured like attr="{{ … }}".
-            return preg_match('/\|\s*raw\s*$/', $expression)
-                ? [$key, 'text', "{{ {$expression} }}"]
-                : [$key, 'expression', $expression];
+            return preg_match('/\|\s*raw\s*$/', $value)
+                ? [$key, 'text', "{{ {$value} }}"]
+                : [$key, 'expression', $value];
         }
 
         $key = str_starts_with($name, '::') ? substr($name, 1) : $name;

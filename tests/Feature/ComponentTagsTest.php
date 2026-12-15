@@ -78,6 +78,11 @@ it('escapes attribute values like Blade', function (string $twig, string $blade,
         '<x-badge label="x" :title="$name" />',
         '<span class="badge" title="&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;">x</span>',
     ],
+    'shorthand' => [
+        '<x-badge label="x" :$name />',
+        '<x-badge label="x" :$name />',
+        '<span class="badge" name="&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;">x</span>',
+    ],
     'interpolated' => [
         '<x-badge label="x" title="Hi {{ name }}" />',
         '<x-badge label="x" title="Hi {{ $name }}" />',
@@ -111,6 +116,13 @@ it('parses Twig code inside attribute values', function (): void {
 
     expect($html)->toBe('<span class="badge active" title="}}">Items: &#039;&gt;&#039;</span>');
 });
+
+it('rejects bound attributes without a value', function (string $template, string $message): void {
+    expect(fn () => renderTwig($template, ['label' => 'x']))->toThrow(SyntaxError::class, $message);
+})->with([
+    'missing value'          => ['<x-badge :label />', 'needs a value, as in :label="…" or :$label'],
+    'shorthand with a value' => ['<x-badge :$label="x" />', 'takes a variable name and no value'],
+]);
 
 it('leaves component tags in verbatim blocks and control panel templates alone', function (): void {
     expect(renderTwig('{% verbatim %}<x-badge label="New" />{% endverbatim %}'))->toBe('<x-badge label="New" />')
