@@ -3,6 +3,17 @@
     "license": "MIT",
     "type": "craft-plugin",
     "description": "Use Blade components in Twig templates",
+    "authors": [
+        {
+            "name": "Lars Heidkämper",
+            "homepage": "https://github.com/heidkaemper"
+        }
+    ],
+    "support": {
+        "docs": "https://github.com/heidkaemper/craft-blade-components/blob/main/README.md",
+        "issues": "https://github.com/heidkaemper/craft-blade-components/issues",
+        "source": "https://github.com/heidkaemper/craft-blade-components"
+    },
     "require": {
         "craftcms/cms": "^6.0"
     },

@@ -1,4 +1,4 @@
-# Blade Components
+# Blade Components for Craft CMS
 
 Use [Laravel Blade components](https://laravel.com/php/docs/blade#components) in Craft CMS v6+ templates with the `<x-component />` syntax.
 
