@@ -17,6 +17,7 @@ abstract class TestCase extends PluginTestCase
         parent::setUp();
 
         Blade::anonymousComponentPath(__DIR__ . '/Fixtures/components');
+        Blade::anonymousComponentPath(__DIR__ . '/Fixtures/dashboard', 'dashboard');
         Blade::component('badge', Badge::class);
     }
 }
