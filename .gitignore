@@ -1,5 +1,9 @@
-/vendor
-/composer.lock
-.DS_Store
+/.idea
+/.php-cs-fixer.cache
 /.phpunit.cache
+/.phpunit.result.cache
+/composer.lock
 /phpunit.xml
+/vendor
+.DS_*
+.env
