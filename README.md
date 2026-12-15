@@ -59,7 +59,7 @@ Values are escaped like in Blade. Use `|raw` to opt out:
 
 ### Component data
 
-The contents of a class component can access its instance as component:
+The contents of a class component can access its instance as `component`:
 
 ```twig
 <x-alert>
