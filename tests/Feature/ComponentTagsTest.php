@@ -35,6 +35,19 @@ it('skips components that should not render without evaluating their contents', 
     expect($html)->toBe('Visible');
 });
 
+it('exposes the component to its contents and restores the previous value', function (): void {
+    $html = renderTwig(<<<'TWIG'
+        <x-badge label="Outer">
+            {{- component.label -}}
+            <x-badge label="Inner">{{ component.label|lower }}</x-badge>
+            {{- component.label -}}
+        </x-badge>
+        {{- component -}}
+        TWIG, ['component' => 'page']);
+
+    expect($html)->toBe('<span class="badge">OuterOuter<span class="badge">Innerinner</span>Outer</span>page');
+});
+
 it('renders components inside loops and other components', function (): void {
     $html = renderTwig(<<<'TWIG'
         {%- for type in types -%}

@@ -33,7 +33,7 @@ class BladeHost
     ) {}
 
     /** @param  list<string>  $literalKeys */
-    public function open(string $name, mixed $attributes, array $literalKeys = []): bool
+    public function open(string $name, mixed $attributes, array $literalKeys = []): ?Component
     {
         $attributes = $this->normalizeAttributes($name, $attributes);
 
@@ -60,7 +60,7 @@ class BladeHost
         $component->withName($name);
 
         if (! $component->shouldRender()) {
-            return false;
+            return null;
         }
 
         $this->applyAttributes($component, $attributes, $literalKeys);
@@ -71,7 +71,7 @@ class BladeHost
         $this->factory->incrementRender();
         $this->factory->startComponent($component->resolveView(), $component->data());
 
-        return true;
+        return $component;
     }
 
     /** @param  list<string>  $literalKeys */

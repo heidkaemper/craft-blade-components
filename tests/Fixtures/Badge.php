@@ -17,6 +17,6 @@ class Badge extends Component
 
     public function render(): string
     {
-        return '<span {{ $attributes->class(\'badge\') }}>{{ $label }}</span>';
+        return '<span {{ $attributes->class(\'badge\') }}>{{ $label }}{{ $slot }}</span>';
     }
 }
